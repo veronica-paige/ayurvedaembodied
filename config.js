@@ -10,8 +10,8 @@ window.AE_CONFIG = {
     m: '', // The Slow Fire (Manda)
     s: ''  // The Steady Fire (Sama)
   },
-  // HubSpot "Marketing Information" subscription, used when someone ticks the newsletter box
-  marketingSubscriptionId: 1956016365
+  // Contact property for the "Letters from the Kitchen" Substack opt-in (set once the forms include it)
+  substackOptInField: ''
 };
 
 /* Quiz → HubSpot: adds the person to your HubSpot contacts and triggers that form's results email */
@@ -27,10 +27,8 @@ window.aeQuizSubmit = function (d) {
     ],
     context: { pageUri: location.href, pageName: document.title }
   };
-  if (d.consent && c.marketingSubscriptionId) {
-    body.legalConsentOptions = { consent: { consentToProcess: true, text: 'I agree to receive my Agni Guide and letters from Āyurveda Embodied.',
-      communications: [{ value: true, subscriptionTypeId: c.marketingSubscriptionId, text: 'Letters from my kitchen' }] } };
-  }
+  // "Letters from the Kitchen" (Substack) opt-in, saved on the contact so you can import opted-in emails into Substack
+  if (c.substackOptInField) body.fields.push({ objectTypeId: '0-1', name: c.substackOptInField, value: d.consent ? 'true' : 'false' });
   fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + c.hubspotPortalId + '/' + formId, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
   }).catch(function () {});
