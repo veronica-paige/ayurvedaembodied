@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're booked · Āyurveda Embodied</title>
+<meta name="description" content="Your call with Veronica Paige is booked. Here is what happens next.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=League+Spartan:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--acc:#E0A63F;--cream:#EEE4D4;--ink:#1E271D}
+html,body{margin:0;background:var(--ink);color:var(--cream);font-family:'Nunito Sans',sans-serif}
+body{min-height:100vh;background:radial-gradient(circle at 50% 18%,#2E3A2C 0%,#1E271D 65%)}
+.top{display:flex;justify-content:center;padding:22px 20px 0}
+.top a{display:inline-flex;align-items:center;gap:10px;color:var(--cream);text-decoration:none;font-family:'League Spartan',sans-serif;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.top img{width:34px;height:34px}
+main{width:min(640px,100%);margin:0 auto;padding:36px 20px 56px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.ey{margin:0;font-family:'League Spartan',sans-serif;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+h1{margin:0;font-family:'DM Serif Display',serif;font-style:italic;font-weight:400;font-size:clamp(34px,7.5vw,52px);line-height:1.08}
+.lead{margin:0;max-width:500px;font-size:17px;line-height:1.65;color:rgba(238,228,212,.85)}
+.when{margin:4px 0 0;padding:10px 18px;border-radius:999px;background:rgba(224,166,63,.14);border:1px solid rgba(224,166,63,.45);font-family:'League Spartan',sans-serif;font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--cream)}
+.media{width:100%;margin:10px 0 4px}
+.vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#141b13;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.portrait{width:176px;height:176px;margin:0 auto;border-radius:50%;object-fit:cover;border:3px solid var(--acc)}
+h2{margin:26px 0 4px;font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(26px,5vw,34px)}
+ol.steps{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:12px;text-align:left}
+.steps li{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:16px;background:rgba(238,228,212,.06);border:1px solid rgba(238,228,212,.1)}
+.num{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#2a1d10;font-family:'League Spartan',sans-serif;font-weight:700;font-size:16px}
+.steps h3{margin:2px 0 4px;font-family:'League Spartan',sans-serif;font-size:15px;font-weight:600;letter-spacing:.04em}
+.steps p{margin:0;font-size:15.5px;line-height:1.6;color:rgba(238,228,212,.8)}
+.steps a{color:var(--acc)}
+.q{margin:8px 0 0;padding:20px 22px;border-left:3px solid var(--acc);text-align:left;font-family:'DM Serif Display',serif;font-style:italic;font-size:20px;line-height:1.45;color:var(--cream);background:rgba(238,228,212,.04);border-radius:0 14px 14px 0;width:100%}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.links a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-family:'League Spartan',sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.a1{background:var(--acc);color:#2a1d10}.a2{border:1.5px solid rgba(238,228,212,.6);color:var(--cream)}
+.links a:focus-visible,.top a:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.sign{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:22px}
+.sign img{width:72px;height:72px}
+.sign p{margin:0;font-size:14px;color:rgba(238,228,212,.7)}
+footer{padding:0 20px 34px;text-align:center;font-size:12.5px;color:rgba(238,228,212,.5)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="top"><a href="/"><img src="/assets/6de1a24a897957c28a2565488ceee163.svg" alt="">Āyurveda Embodied</a></div>
+<main>
+<p class="ey">You're in</p>
+<h1 id="hi">You're booked. I can't wait to meet you.</h1>
+<p class="lead">Saying yes to this call is a real first step. Our time together is about listening to your body, getting clear on what it has been asking for, and finding the next step that fits your life.</p>
+<p class="when" id="when" hidden></p>
+
+<div class="media" id="media">
+ <div class="vid" id="vidwrap" hidden><video id="vid" controls playsinline preload="metadata" poster="/assets/veronica-voice.jpg"><source src="/video/booked.mp4" type="video/mp4">Your browser can't play this video.</video></div>
+ <img class="portrait" id="portrait" src="/assets/veronica-voice.jpg" alt="Veronica Paige standing in a green forest">
+</div>
+
+<h2>Here's what happens next</h2>
+<ol class="steps">
+ <li><span class="num">1</span><div><h3>Check your email</h3><p>Your confirmation and calendar invite are on their way, with the link for our call. If you don't see them, peek in your promotions or spam folder.</p></div></li>
+ <li><span class="num">2</span><div><h3>Watch for a text from me</h3><p>I'll send a quick text to confirm your day and time. A simple reply lets me know you're set.</p></div></li>
+ <li><span class="num">3</span><div><h3>Come as you are</h3><p>There's nothing to prepare. If you'd like to arrive with a little more clarity, take the <a href="/#quiz">two-minute Agni quiz</a> and bring your result.</p></div></li>
+</ol>
+
+<p class="q">Before we talk, sit with this: if your body could tell you one thing right now, what would it say?</p>
+
+<div class="links"><a class="a1" href="/#quiz">Take the Agni quiz</a><a class="a2" href="https://substack.com/@veronicapaige">Read my letters</a></div>
+
+<div class="sign"><img src="/assets/6de1a24a897957c28a2565488ceee163.svg" alt="Āyurveda Embodied logo"><p>With warmth, Veronica Paige G, AADP, INHC, SĀ</p></div>
+</main>
+<footer>For reflection and education, not medical diagnosis. · <a href="/">ayurvedaembodied.com</a></footer>
+<script>
+(function(){
+var q=new URLSearchParams(location.search);
+var name=(q.get('attendeeFirstName')||q.get('firstName')||q.get('attendeeName')||q.get('name')||'').trim().split(/\s+/)[0];
+if(name&&/^[\p{L}'-]{1,30}$/u.test(name)){document.getElementById('hi').textContent="You're booked, "+name+". I can't wait to meet you.";}
+var st=q.get('startTime')||q.get('start')||q.get('date');
+if(st){var d=new Date(st);if(!isNaN(d)){var w=document.getElementById('when');
+ w.textContent=d.toLocaleString(undefined,{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});w.hidden=false;}}
+fetch('/video/booked.mp4',{method:'HEAD'}).then(function(r){if(r.ok&&(r.headers.get('content-type')||'').indexOf('video')===0){document.getElementById('vidwrap').hidden=false;document.getElementById('portrait').hidden=true;}}).catch(function(){});
+})();
+</script>
+</body>
+</html>

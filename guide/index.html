@@ -57,6 +57,15 @@ li{font-size:16px;line-height:1.55}
 .voice button{flex:0 0 auto;width:54px;height:54px;border-radius:50%;border:0;background:var(--vacc,#E8C88A);color:#263224;display:grid;place-items:center;cursor:pointer}
 .voice button[disabled]{opacity:.45;cursor:default}
 .soon{font-size:13px;color:rgba(238,228,212,.75)}
+.voice{flex-wrap:wrap}
+.vctl{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px;border-top:1px solid rgba(238,228,212,.14)}
+.vctl .tm{font-family:'League Spartan',sans-serif;font-size:13px;letter-spacing:.06em;color:rgba(238,228,212,.8);font-variant-numeric:tabular-nums}
+.spd{display:flex;gap:6px;flex-wrap:wrap}
+.spd button{width:auto;height:auto;min-height:36px;min-width:46px;padding:0 10px;border-radius:999px;border:1.5px solid rgba(238,228,212,.35);background:transparent;color:#EEE4D4;font-family:'League Spartan',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em}
+.spd button[aria-pressed="true"]{background:var(--vacc,#E8C88A);border-color:var(--vacc,#E8C88A);color:#263224}
+.sign{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0 4px}
+.sign img{width:84px;height:84px}
+
 .check .row{display:flex;flex-direction:column;gap:8px}
 .check .lab{font-weight:700;font-size:15px}
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -116,6 +125,7 @@ li{font-size:16px;line-height:1.55}
 <div class="meta"><span class="ey">A voice note from Veronica</span><span class="t" id="vt"></span><canvas id="wave" width="600" height="68" aria-hidden="true"></canvas><span class="soon" id="soon" hidden>Your voice note is on its way. Check back soon.</span></div>
 <button type="button" id="play" aria-label="Play the voice note"><svg id="ico" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>
 <audio id="au" preload="metadata" playsinline></audio>
+<div class="vctl"><span class="tm" id="vtm">0:00</span><div class="spd" role="group" aria-label="Playback speed" id="spd"></div></div>
 </section>
 
 <section class="card rin" style="animation-delay:.45s"><p class="ey">The threads to tend first</p><div class="stack" id="threads" style="gap:14px"></div></section>
@@ -130,7 +140,7 @@ li{font-size:16px;line-height:1.55}
 
 <section class="card check" aria-labelledby="ckh">
 <p class="ey">Your fire, day by day</p><h2 id="ckh">Check in with your fire today</h2>
-<p>Before breakfast, take one minute. How much of each do you feel right now?</p>
+<p>Answer based on how you feel today, not how you usually are. It works best in the morning, after the bathroom and before breakfast.</p>
 <div id="rows" class="stack" style="gap:14px"></div>
 <div class="out" id="out" aria-live="polite"><span class="lv" id="lv"></span><div class="scale" aria-hidden="true"><div class="bar"><span class="mk" id="mk" style="left:50%"></span></div><div class="lb"><span>Low</span><span>Medium</span><span>Strong</span></div></div><p class="sk" style="text-align:left">What to prioritize today</p><ul class="pri" id="pri"></ul></div>
 <p class="note" style="text-align:left">If you notice weakness, dizziness, or changes in your breathing or senses, don't lighten. Rest, eat warm and simple food, and check in with your doctor or practitioner.</p>
@@ -138,7 +148,7 @@ li{font-size:16px;line-height:1.55}
 
 <section class="card book">
 <p class="ey" style="color:#E8C88A">Just for you · 20% off</p>
-<h2>Let’s map your body together</h2>
+<h2>Learn to read your body’s map</h2>
 <p>In a Body Map Session we look at your digestion, skin and nervous system as one whole, and build your next steps from there.</p>
 <a class="btn gold" href="https://cal.com/veronica-paige/body-map-initial-assessment-special" target="_blank" rel="noopener">Book your Body Map, 20% off →</a>
 <a href="https://cal.com/veronica-paige/30min" target="_blank" rel="noopener" style="color:#E8C88A;font-size:15px">Not sure yet? Book a free 30-minute call</a>
@@ -146,6 +156,7 @@ li{font-size:16px;line-height:1.55}
 
 <details class="save" id="saveBottom"><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/></svg>Optional: save this guide to your phone<span class="ch" aria-hidden="true">▾</span></summary><div class="in" data-save></div></details>
 
+<div class="sign"><img src="/assets/6de1a24a897957c28a2565488ceee163.svg" alt="Āyurveda Embodied logo"></div>
 <p class="note">With warmth, Veronica Paige G, AADP, INHC, SĀ<br>For reflection and education, not medical diagnosis.<br><a href="/">ayurvedaembodied.com</a></p>
 </main>
 <script>
@@ -194,12 +205,12 @@ const PRI=[[['bowl','Keep meals small, warm and simple: soups, kitchari or a lig
 [['clock','Eat at regular times'],['sun','Make lunch your main meal'],['bowl','Choose warm, cooked food']],
 [['flame','Your fire can handle a fuller meal today'],['sun','Make lunch your heartiest meal'],['moon','Keep dinner earlier and lighter']]];
 
-const Q=['Hunger','Thirst','Lightness in your body','Clarity in your mind'],L=['None','Low','Medium','High'],vals=[null,null,null,null];
+const Q=['Hunger','Thirst','Lightness in your body','Clarity in your mind'],QH=['A real, clean appetite for food','A healthy thirst, so you need to urinate several times a day','Feeling light, with energy to move','Feeling clear, with motivation to work'],L=['None','Low','Medium','High'],vals=[null,null,null,null];
 const rows=$('rows');
-Q.forEach((t,i)=>{const r=document.createElement('div');r.className='row';r.innerHTML='<span class="lab">'+t+'</span><div class="seg" role="group" aria-label="'+t+'"></div>';const g=r.querySelector('.seg');L.forEach((l,n)=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed','false');b.onclick=()=>{vals[i]=n;g.querySelectorAll('button').forEach((x,m)=>x.setAttribute('aria-pressed',m===n?'true':'false'));upd();};g.appendChild(b);});rows.appendChild(r);});
+Q.forEach((t,i)=>{const r=document.createElement('div');r.className='row';r.innerHTML='<span class="lab">'+t+'<small style="display:block;font-weight:400;font-size:13px;color:var(--soft)">'+QH[i]+'</small></span><div class="seg" role="group" aria-label="'+t+'"></div>';const g=r.querySelector('.seg');L.forEach((l,n)=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed','false');b.onclick=()=>{vals[i]=n;g.querySelectorAll('button').forEach((x,m)=>x.setAttribute('aria-pressed',m===n?'true':'false'));upd();};g.appendChild(b);});rows.appendChild(r);});
 function upd(){if(vals.some(v=>v==null))return;const s=vals.reduce((a,b)=>a+b,0);const lvl=s<5?0:s<=8?1:2;
  $('lv').textContent=['A low fire today','A medium fire today','A strong fire today'][lvl]+'';
- const items=PRI[lvl].concat([['scale','Fuller build? Lean toward lightening (laṅghana). Leaner build? Lean toward building (bṛṁhaṇa).']]);
+ const items=PRI[lvl].concat([['scale','Carrying more than your natural fit? Favor lightening (laṅghana). Lean, or finding it hard to gain weight? Favor building (bṛṁhaṇa).']]);
  $('pri').innerHTML=items.map(x=>'<li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[x[0]]+'</svg></span><span class="tx">'+x[1]+'</span></li>').join('');
  $('mk').style.left=(4+92*s/12)+'%';
  document.querySelectorAll('.scale .lb span').forEach((e,n)=>e.classList.toggle('on',n===lvl));
@@ -210,6 +221,11 @@ document.documentElement.style.setProperty('--vacc',VOICE[k][1]); $('vt').textCo
 const src='/audio/agni-'+k+'.mp3';
 fetch(src,{method:'HEAD'}).then(r=>{if(!r.ok)throw 0;au.src=src;}).catch(()=>{pb.disabled=true;$('soon').hidden=false;});
 pb.onclick=()=>{au.paused?au.play():au.pause();};
+const SP=[1,1.25,1.5,1.75,2];let rate=1;try{rate=parseFloat(localStorage.getItem('ae-rate'))||1}catch(e){}
+const fmt=x=>isFinite(x)?Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'):'0:00';
+const spd=$('spd');SP.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v+'×';b.setAttribute('aria-label','Play at '+v+' times speed');b.setAttribute('aria-pressed',v===rate?'true':'false');b.onclick=()=>{rate=v;au.playbackRate=v;try{localStorage.setItem('ae-rate',v)}catch(e){};spd.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));};spd.appendChild(b);});
+const tmu=()=>{$('vtm').textContent=fmt(au.currentTime)+' / '+fmt(au.duration);};
+au.addEventListener('loadedmetadata',()=>{au.playbackRate=rate;tmu();});au.addEventListener('timeupdate',tmu);au.addEventListener('play',()=>{au.playbackRate=rate;});
 au.onplay=()=>{ico.innerHTML='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';pb.setAttribute('aria-label','Pause the voice note');};
 au.onpause=()=>{ico.innerHTML='<path d="M7 4l13 8-13 8z"/>';pb.setAttribute('aria-label','Play the voice note');};
 if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:VOICE[k][0],artist:'Veronica Paige',album:'Your Agni Guide',artwork:[{src:'/assets/veronica-voice.jpg',sizes:'600x600',type:'image/jpeg'}]});}catch(e){}}

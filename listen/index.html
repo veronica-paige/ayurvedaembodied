@@ -29,6 +29,10 @@ button.play:focus-visible{outline:3px solid #EEE4D4;outline-offset:4px}
 button.play[disabled]{opacity:.5;cursor:default}
 .time{font-family:'League Spartan',sans-serif;font-size:14px;letter-spacing:.1em;color:rgba(238,228,212,.7);min-width:90px;text-align:left}
 .soon{margin:0;padding:14px 18px;border-radius:14px;background:rgba(238,228,212,.08);font-size:15px;line-height:1.55;color:rgba(238,228,212,.85)}
+.spd{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.spd button{min-height:40px;min-width:52px;padding:0 12px;border-radius:999px;border:1.5px solid rgba(238,228,212,.35);background:transparent;color:#EEE4D4;font-family:'League Spartan',sans-serif;font-size:14px;font-weight:600;cursor:pointer}
+.spd button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#263224}
+.logo{width:76px;height:76px;margin-top:18px}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
 .links a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-family:'League Spartan',sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
 .a1{background:#E0A63F;color:#56222A}.a2{border:1.5px solid rgba(238,228,212,.6);color:#EEE4D4}
@@ -45,7 +49,9 @@ button.play[disabled]{opacity:.5;cursor:default}
 <p class="sub" id="sub">Press play and listen as you read your guide. It keeps playing when you lock your phone, so you can take it with you on a walk.</p>
 <p class="soon" id="soon" hidden>Your voice note is being recorded and will be here soon. In the meantime, your full guide is waiting in your inbox.</p>
 <audio id="au" preload="metadata" playsinline></audio>
+<div class="spd" role="group" aria-label="Playback speed" id="spd"></div>
 <div class="links"><a class="a1" href="https://cal.com/veronica-paige/body-map-initial-assessment">Book a Body Map</a><a class="a2" href="/">Back to the site</a></div>
+<img class="logo" src="/assets/6de1a24a897957c28a2565488ceee163.svg" alt="Āyurveda Embodied logo">
 </main>
 <script>
 (function(){
@@ -75,6 +81,10 @@ btn.addEventListener('click',function(){
 });
 
 if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:F.t,artist:'Veronica Paige',album:'Āyurveda Embodied · Your Agni Guide',artwork:[{src:'/assets/veronica-voice.jpg',sizes:'600x600',type:'image/jpeg'}]});navigator.mediaSession.setActionHandler('play',function(){au.play();});navigator.mediaSession.setActionHandler('pause',function(){au.pause();});navigator.mediaSession.setActionHandler('seekbackward',function(){au.currentTime=Math.max(0,au.currentTime-15);});navigator.mediaSession.setActionHandler('seekforward',function(){au.currentTime=Math.min(au.duration||0,au.currentTime+15);});}catch(e){}}
+var SP=[1,1.25,1.5,1.75,2],rate=1;try{rate=parseFloat(localStorage.getItem('ae-rate'))||1}catch(e){}
+var spd=document.getElementById('spd');SP.forEach(function(v){var b=document.createElement('button');b.type='button';b.textContent=v+'×';b.setAttribute('aria-label','Play at '+v+' times speed');b.setAttribute('aria-pressed',v===rate?'true':'false');b.onclick=function(){rate=v;au.playbackRate=v;try{localStorage.setItem('ae-rate',v)}catch(e){};[].forEach.call(spd.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});};spd.appendChild(b);});
+au.addEventListener('loadedmetadata',function(){au.playbackRate=rate;});
+au.addEventListener('play',function(){au.playbackRate=rate;});
 au.addEventListener('play',function(){ph.classList.add('playing');btn.setAttribute('aria-label','Pause the voice note');ico.innerHTML='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';});
 au.addEventListener('pause',function(){ph.classList.remove('playing');btn.setAttribute('aria-label','Play the voice note');ico.innerHTML='<path d="M7 4l13 8-13 8z"/>';});
 })();
