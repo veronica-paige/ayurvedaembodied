@@ -5,9 +5,9 @@ window.AE_CONFIG = {
   // One HubSpot form per digestive fire. Each form sends its own results email.
   // Paste each form's ID here (HubSpot > Marketing > Forms > form > Share/Embed code, "formId").
   hubspotForms: {
-    v: '', // The Flickering Fire (Vishama)
-    t: '', // The Blazing Fire (Tīkṣṇa)
-    m: '', // The Slow Fire (Manda)
+    v: 'd0b02d28-96d3-4d84-9113-fe20ddb01f1e', // The Flickering Fire (Vishama)
+    t: 'c2d5b70b-c294-4c46-8253-602dbee4ec11', // The Blazing Fire (Tīkṣṇa)
+    m: '', // The Slow Fire (Manda): form c27d7d9e-014e-4886-b74b-1a7d79636263 still needs its email
     s: ''  // The Steady Fire (Sama)
   },
   // Contact property for the "Letters from the Kitchen" Substack opt-in (set once the forms include it)

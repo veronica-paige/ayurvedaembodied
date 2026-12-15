@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Agni Guide · Āyurveda Embodied</title>
+<meta name="description" content="Your personal Agni Guide from Veronica Paige: your digestive fire, the threads to tend first, a voice note, your tea, a recipe and a daily fire check.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#56222A">
+<link rel="manifest" href="/guide/manifest.webmanifest">
+<link rel="icon" href="/guide/icon-192.png">
+<link rel="apple-touch-icon" href="/guide/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agni Guide">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=League+Spartan:wght@500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2B211D;--soft:#4A3E36;--muted:#6B5A4E;--wine:#56222A;--gold:#E0A63F;--cream:#F3EBDC;--paper:#FBF6EC;--bg:#F1E3B5;--acc:#C99A2E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:'Nunito Sans',sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--wine)}
+.wrap{max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom))}
+.ey{margin:0;font-family:'League Spartan',sans-serif;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--wine)}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400;margin:0}
+h1{font-style:italic;font-size:clamp(38px,10vw,54px);line-height:1.05;color:var(--wine)}
+h2{font-size:26px;line-height:1.2;color:var(--wine)}
+p{margin:0;font-size:17px;line-height:1.65}
+.card{background:var(--paper);border:1px solid rgba(86,34,42,.12);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.hero{border-radius:26px;background:var(--bg);padding:22px 20px 26px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.hero canvas{width:min(260px,70vw);height:min(260px,70vw)}
+.sk{font-family:'League Spartan',sans-serif;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.save{border-radius:18px;background:rgba(86,34,42,.06);border:1px dashed rgba(86,34,42,.3)}
+.save summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:10px;font-family:'League Spartan',sans-serif;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--wine)}
+.save summary::-webkit-details-marker{display:none}
+.save summary .ch{margin-left:auto;transition:transform .2s}
+.save[open] summary .ch{transform:rotate(180deg)}
+.save .in{padding:0 18px 16px;display:flex;flex-direction:column;gap:10px}
+.save .in p{font-size:15px;line-height:1.55}
+.save .in b{color:var(--wine)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--wine);color:#EEE4D4;font-family:'League Spartan',sans-serif;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--wine)}
+.btn:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.thr{display:flex;gap:14px;align-items:flex-start}
+.thr .dot{flex:0 0 auto;width:12px;height:12px;margin-top:7px;border-radius:50%}
+.thr h3{font-style:italic;font-size:21px}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+li{font-size:16px;line-height:1.55}
+.voice{background:#263224;color:#EEE4D4;border-radius:22px;padding:18px;display:flex;align-items:center;gap:16px}
+.voice img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2.5px solid var(--vacc,#E8C88A);flex:0 0 auto}
+.voice .meta{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.voice .ey{color:var(--vacc,#E8C88A);font-size:11px}
+.voice .t{font-family:'DM Serif Display',serif;font-style:italic;font-size:20px;line-height:1.2}
+.voice canvas{width:100%;height:34px}
+.voice button{flex:0 0 auto;width:54px;height:54px;border-radius:50%;border:0;background:var(--vacc,#E8C88A);color:#263224;display:grid;place-items:center;cursor:pointer}
+.voice button[disabled]{opacity:.45;cursor:default}
+.soon{font-size:13px;color:rgba(238,228,212,.75)}
+.check .row{display:flex;flex-direction:column;gap:8px}
+.check .lab{font-weight:700;font-size:15px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg button{min-height:44px;border-radius:12px;border:1.5px solid rgba(86,34,42,.25);background:#fff;font-family:'League Spartan',sans-serif;font-size:13px;font-weight:600;color:var(--soft);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#EEE4D4}
+.out{border-radius:16px;background:var(--bg);padding:16px;display:none;flex-direction:column;gap:8px}
+.out.on{display:flex}
+.out .lv{font-family:'DM Serif Display',serif;font-style:italic;font-size:24px;color:var(--wine)}
+.gift{background:#EFE3C8}
+.book{background:var(--wine);color:#EEE4D4;text-align:center;align-items:center}
+.book h2{color:#EEE4D4;font-style:italic}
+.book p{color:rgba(238,228,212,.88)}
+.note{font-size:13px;color:var(--muted);text-align:center;line-height:1.5}
+.rin{opacity:0;transform:translateY(12px);animation:rIn .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.rin{opacity:1;transform:none;animation:none}}
+.standalone .save{display:none}
+</style>
+</head>
+<body>
+<main class="wrap stack" id="app">
+<details class="save rin" id="saveTop"><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/></svg>Optional: save this guide to your phone<span class="ch" aria-hidden="true">▾</span></summary><div class="in" data-save></div></details>
+
+<section class="hero rin" style="animation-delay:.1s">
+<p class="ey">Āyurveda Embodied · Your Agni Guide</p>
+<canvas id="fire" width="520" height="520" aria-hidden="true"></canvas>
+<h1 id="nm"></h1>
+<p class="sk" id="sk"></p>
+</section>
+
+<section class="stack rin" style="animation-delay:.25s">
+<p id="hello"></p>
+<p id="summary"></p>
+</section>
+
+<section class="voice rin" style="animation-delay:.35s" aria-label="Voice note from Veronica">
+<img src="/assets/veronica-voice.jpg" alt="Veronica Paige standing in a green forest">
+<div class="meta"><span class="ey">A voice note from Veronica</span><span class="t" id="vt"></span><canvas id="wave" width="600" height="68" aria-hidden="true"></canvas><span class="soon" id="soon" hidden>Your voice note is on its way. Check back soon.</span></div>
+<button type="button" id="play" aria-label="Play the voice note"><svg id="ico" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>
+<audio id="au" preload="metadata" playsinline></audio>
+</section>
+
+<section class="card rin" style="animation-delay:.45s"><p class="ey">The threads to tend first</p><div class="stack" id="threads" style="gap:14px"></div></section>
+
+<section class="card rin" style="animation-delay:.55s"><h2>What it can feel like</h2><ul id="feels"></ul></section>
+<section class="card"><h2 id="tendT"></h2><ul id="tend"></ul></section>
+<section class="card"><p class="ey">Your tea</p><h2 id="teaN"></h2><p id="tea"></p></section>
+<section class="card"><h2>Meals that suit your fire</h2><ul id="meals"></ul><p><em id="tastes"></em></p></section>
+<section class="card"><h2>Your nervous system and your gut</h2><p id="nervous"></p></section>
+
+<section class="card gift"><p class="ey">A little gift, just for you</p><h2 id="rn" style="font-style:italic"></h2><p class="sk" id="rmeta" style="text-align:left"></p><ul id="ring"></ul><p id="rsteps"></p></section>
+
+<section class="card check" aria-labelledby="ckh">
+<p class="ey">Your fire, day by day</p><h2 id="ckh">Check in with your fire today</h2>
+<p>Before breakfast, take one minute. How much of each do you feel right now?</p>
+<div id="rows" class="stack" style="gap:14px"></div>
+<div class="out" id="out" aria-live="polite"><span class="lv" id="lv"></span><p id="adv"></p></div>
+<p class="note" style="text-align:left">If you notice weakness, dizziness, or changes in your breathing or senses, don't lighten. Rest, eat warm and simple food, and check in with your doctor or practitioner.</p>
+</section>
+
+<section class="card book">
+<p class="ey" style="color:#E8C88A">Just for you · 20% off</p>
+<h2>Let’s map your body together</h2>
+<p>In a Body Map Session we look at your digestion, skin and nervous system as one whole, and build your next steps from there.</p>
+<a class="btn gold" href="https://cal.com/veronica-paige/body-map-initial-assessment-special" target="_blank" rel="noopener">Book your Body Map, 20% off →</a>
+<a href="https://cal.com/veronica-paige/30min" target="_blank" rel="noopener" style="color:#E8C88A;font-size:15px">Not sure yet? Book a free 30-minute call</a>
+</section>
+
+<details class="save" id="saveBottom"><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 18h.01"/></svg>Optional: save this guide to your phone<span class="ch" aria-hidden="true">▾</span></summary><div class="in" data-save></div></details>
+
+<p class="note">With warmth, Veronica Paige G, AADP, INHC, SĀ<br>For reflection and education, not medical diagnosis.<br><a href="/">ayurvedaembodied.com</a></p>
+</main>
+<script>
+const QUIZ_R={"v": {"name": "The Flickering Fire", "sanskrit": "Vishama Agni", "dosha": "Vāta · air and space", "bg": "#F1E3B5", "color": "#C99A2E", "summary": "Your fire is changeable, like a candle in a breeze: strong one day, faint the next. This pattern is common when life moves fast, meals are irregular and the nervous system is on alert. The good news is that it responds beautifully to rhythm, warmth and grounding.", "feels": ["Appetite that comes and goes", "Gas, bloating or gurgling, especially in the afternoon", "Digestion that changes with stress, travel or skipped meals", "Dry skin, or constipation that alternates with looser days"], "tendTitle": "How to steady your fire", "tend": ["Eat at the same times each day, with your largest meal at midday", "Choose warm, cooked, slightly oily foods over raw, cold or dry ones", "Sip warm water through the day and skip iced drinks", "Sit down to eat, and take three slow breaths before your first bite", "Give yourself a calm, consistent evening and bedtime"], "teaName": "CCF Tea", "tea": "Simmer ½ tsp each cumin, coriander and fennel seeds with a thin slice of fresh ginger in 2 cups water for 10 minutes. Sip warm between meals.", "meals": ["Kitchari with ghee and fresh ginger", "Warm oats with stewed apple and cinnamon", "Roasted root vegetable soups"], "tastes": "sweet, sour and salty; warm and moist", "nervous": "A flickering fire often mirrors a nervous system that rarely feels settled. Longer exhales, gentle grounding movement and steady routines tell your body it is safe enough to digest."}, "t": {"name": "The Blazing Fire", "sanskrit": "Tīkṣṇa Agni", "dosha": "Pitta · fire and water", "bg": "#F0CFC2", "color": "#B0582F", "summary": "Your fire burns hot and fast. You likely digest quickly and feel strong hunger, but when it runs too sharp, heat shows up as acidity, irritability or flares in the skin. Your work is to cool and pace the fire, never to put it out.", "feels": ["Sharp hunger, and feeling hangry when meals are late", "Heartburn, acid reflux or a burning feeling", "Fast digestion and loose stools", "Heat, redness or inflammation, including skin flares"], "tendTitle": "How to cool and pace your fire", "tend": ["Never skip meals, and eat before you feel ravenous", "Favor cooling foods: cucumber, leafy greens, coconut, sweet ripe fruit", "Ease off chili, alcohol, fried and fermented foods, and coffee on an empty stomach", "Drink cool, not icy, water", "Leave space to soften in the evening, away from screens and intensity"], "teaName": "Coriander Rose Tea", "tea": "Steep 1 tsp coriander seeds, ½ tsp fennel and a pinch of dried rose petals in hot water for 10 minutes. Enjoy warm or at room temperature.", "meals": ["Basmati rice with mung dal and fresh cilantro", "Cucumber-mint raita, if dairy suits you", "Coconut and summer squash curry"], "tastes": "sweet, bitter and astringent; cooling and calming", "nervous": "A blazing fire often travels with a driven, always-on mind. Cooling the body works best alongside cooling the pace: softer evenings, fewer deadlines at the dinner table, more pauses."}, "m": {"name": "The Slow Fire", "sanskrit": "Manda Agni", "dosha": "Kapha · earth and water", "bg": "#D6DCC2", "color": "#5F6E3F", "summary": "Your fire is steady but low, like embers that need a little air. Food may sit for a long time, leaving you heavy, foggy or sleepy. Your fire wakes up with lightness, warmth, movement and a little spice.", "feels": ["Low or slow-to-arrive appetite", "Heaviness, sleepiness or brain fog after meals", "Feeling full for hours", "Congestion, or sluggish mornings"], "tendTitle": "How to kindle your fire", "tend": ["Wait for real hunger before eating", "Choose light, warm meals and leave a quarter of your stomach empty", "Before meals, chew a thin slice of ginger with a squeeze of lime and a pinch of salt", "Take a 10 to 15 minute walk after eating", "Eat a lighter, earlier dinner"], "teaName": "Ginger Spark Tea", "tea": "Simmer 4 thin slices of fresh ginger, 1 cinnamon stick and 2 cloves in 2 cups water for 10 minutes. Sip warm, especially in the morning.", "meals": ["Brothy vegetable soup with black pepper", "Quinoa or millet with steamed greens", "Spiced red lentils"], "tastes": "pungent, bitter and astringent; light, warm and dry", "nervous": "A slow fire can mirror a stuck or heavy emotional state. Movement, fresh air, new rhythms and gentle stimulation help the whole system, not only the belly, come back to life."}, "s": {"name": "The Steady Fire", "sanskrit": "Sama Agni", "dosha": "Balanced", "bg": "#DDD3E3", "color": "#5C5290", "summary": "Your fire is steady right now: regular hunger, comfortable digestion, and clarity and energy after meals. This is the state Āyurveda calls the foundation of health. Your work is to protect it as seasons and life change.", "feels": ["Hunger that arrives at regular times", "Comfortable digestion without much gas, heat or heaviness", "Clear, nourished energy after eating", "Consistency when your routine is balanced"], "tendTitle": "How to protect your fire", "tend": ["Keep your rhythm: regular meals, sleep and movement", "Eat with the season, warmer in winter and lighter in summer", "Include all six tastes in your main meal", "Notice early shifts in appetite or comfort, and respond gently", "Consider a simple seasonal reset in spring and autumn"], "teaName": "Seasonal CCF Tea", "tea": "Simmer ½ tsp each cumin, coriander and fennel seeds in 2 cups water. Add fresh ginger in colder months and a few mint leaves in summer.", "meals": ["A seasonal bowl with grains, cooked vegetables, protein and herbs", "Kitchari during busy or stressful weeks", "Fresh, local produce at its peak"], "tastes": "all six tastes, adjusted to the season", "nervous": "A steady fire is a sign of a body that feels safe and supported. Keep tending the things that got you here: rest, rhythm, real food and relationships that nourish you."}};
+const THREADS={"v": [["Rest & rhythm", "78,91,53", "Meals and bedtime at the same times each day steady a flickering fire."], ["Food & digestion", "176,88,47", "Warm, cooked, slightly oily foods. Nothing cold, raw or rushed."], ["Mind & spirit", "92,82,140", "Three slow breaths before your first bite tell your body it is safe to digest."]], "t": [["Food & digestion", "176,88,47", "Never skip meals, and cool the heat with sweet, fresh, juicy foods."], ["Mind & spirit", "92,82,140", "Let your pace cool down along with your plate."], ["Rest & rhythm", "78,91,53", "Leave room to soften in the evening, away from screens and intensity."]], "m": [["Movement", "62,90,107", "A 10 to 15 minute walk after meals stirs a slow fire awake."], ["Food & digestion", "176,88,47", "Wait for real hunger, then keep meals light, warm and spiced."], ["Rest & rhythm", "78,91,53", "Rise early, and let dinner be lighter and earlier."]], "s": [["Rest & rhythm", "78,91,53", "Keep the rhythm that brought you here: meals, sleep and movement."], ["Food & digestion", "176,88,47", "Eat with the season, and bring all six tastes to your main meal."], ["Mind & spirit", "92,82,140", "Notice small shifts early, and respond gently."]]};
+const RECIPES={"v": {"n": "Grounding Ginger Kitchari", "meta": "Serves 2 · 35 min · made for your fire", "ing": ["½ cup white basmati rice and ½ cup split yellow mung dal, rinsed well", "1 tbsp ghee", "1 tsp cumin seeds, ½ tsp turmeric, 1 tsp grated fresh ginger", "4 cups water, a pinch of salt", "1 cup chopped carrot or sweet potato", "Lime and fresh cilantro to finish"], "steps": "Warm the ghee and toast the cumin until fragrant. Stir in ginger and turmeric, then the rice, dal and vegetables. Add water and salt, bring to a boil, then cover and simmer on low for 25 to 30 minutes, until soft and porridge-like. Finish with lime and cilantro, and eat it warm, sitting down."}, "t": {"n": "Cooling Mung Dal with Coconut & Cilantro", "meta": "Serves 2 · 30 min · made for your fire", "ing": ["¾ cup split yellow mung dal, rinsed well", "1 tbsp ghee or coconut oil", "½ tsp cumin seeds, ½ tsp ground coriander, ¼ tsp turmeric", "3 cups water, a pinch of salt", "¼ cup coconut milk", "A big handful of fresh cilantro, a squeeze of lime"], "steps": "Simmer the dal in water with turmeric for 20 minutes, until soft. In a small pan, warm the ghee and toast the cumin and coriander, then pour it into the dal. Stir in coconut milk and salt. Top with plenty of cilantro and a squeeze of lime. Serve over basmati rice, warm, never piping hot."}, "m": {"n": "Spiced Red Lentil Soup with Ginger & Black Pepper", "meta": "Serves 2 · 30 min · made for your fire", "ing": ["¾ cup red lentils, rinsed", "1 tsp ghee or olive oil", "1 tsp grated fresh ginger, ½ tsp cumin, ½ tsp turmeric, ¼ tsp black pepper", "A pinch of cayenne (optional)", "3 cups water or light broth, a pinch of salt", "A handful of spinach or kale, lemon to finish"], "steps": "Warm the oil and toast the cumin, ginger, turmeric, pepper and cayenne for a minute. Add lentils and water, bring to a boil, then simmer 15 to 20 minutes until soft. Stir in the greens until wilted, season with salt and finish with lemon. Keep the bowl light and leave room in your belly."}, "s": {"n": "Six-Taste Seasonal Bowl", "meta": "Serves 2 · 30 min · made for your fire", "ing": ["1 cup cooked grain (basmati, quinoa or millet)", "2 cups seasonal vegetables, roasted or steamed", "A protein you love: mung beans, lentils, eggs or fish", "Sweet: roasted squash or a drizzle of ghee · Sour: a squeeze of lime · Salty: a pinch of sea salt", "Pungent: fresh ginger or a pinch of black pepper · Bitter: leafy greens · Astringent: herbs, pomegranate or chickpeas", "A sprinkle of toasted seeds"], "steps": "Build each bowl with the grain, the vegetables and your protein, then make sure every one of the six tastes shows up somewhere. Lean warmer and heartier in the cold months and lighter and fresher in the heat. This is the bowl that keeps a steady fire steady."}};
+const VOICE={v:['Steadying your flickering fire','#E8C88A'],t:['Cooling your blazing fire','#F0A078'],m:['Kindling your slow fire','#C4D496'],s:['Tending your steady fire','#CDBEEB']};
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+let k=(q.get('fire')||'').charAt(0);
+try{ if(QUIZ_R[k]) localStorage.setItem('ae-agni',k); else k=localStorage.getItem('ae-agni')||''; }catch(e){}
+if(!QUIZ_R[k]) k='s';
+let first=q.get('name')||''; try{ if(first) localStorage.setItem('ae-agni-name',first); else first=localStorage.getItem('ae-agni-name')||''; }catch(e){}
+const R=QUIZ_R[k];
+document.documentElement.style.setProperty('--bg',R.bg); document.documentElement.style.setProperty('--acc',R.color);
+document.title=R.name+' · Your Agni Guide';
+$('nm').textContent=R.name; $('sk').textContent=R.sanskrit+' · '+R.dosha;
+$('hello').textContent='Hi '+(first?first.split(' ')[0]:'there')+',';
+$('summary').textContent=R.summary;
+const li=(el,arr)=>{el.innerHTML='';arr.forEach(t=>{const x=document.createElement('li');x.textContent=t;el.appendChild(x);});};
+li($('feels'),R.feels); $('tendT').textContent=R.tendTitle; li($('tend'),R.tend);
+$('teaN').textContent=R.teaName; $('tea').textContent=R.tea; li($('meals'),R.meals); $('tastes').textContent='Favor tastes that are '+R.tastes+'.'; $('nervous').textContent=R.nervous;
+const th=$('threads'); THREADS[k].forEach(([t,c,l])=>{const d=document.createElement('div');d.className='thr';d.innerHTML='<span class="dot" style="background:rgb('+c+');box-shadow:0 0 0 5px rgba('+c+',.18)"></span><div><h3 style="color:rgb('+c+')"></h3><p style="font-size:16px;color:var(--soft)"></p></div>';d.querySelector('h3').textContent=t;d.querySelector('p').textContent=l;th.appendChild(d);});
+const rc=RECIPES[k]; $('rn').textContent=rc.n; $('rmeta').textContent=rc.meta; li($('ring'),rc.ing); $('rsteps').textContent=rc.steps;
+/* save-to-phone help */
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone) document.body.classList.add('standalone');
+let deferred=null;
+const saveHTML=()=>'<p>Keep your guide one tap away, like an app. It works even without signal.</p>'+
+ (deferred?'<button type="button" class="btn" data-install>Add to my home screen</button>':'')+
+ '<p><b>iPhone:</b> open this page in Safari, tap the Share button <span aria-hidden="true">(the square with an arrow)</span>, then choose <b>Add to Home Screen</b>.</p>'+
+ '<p><b>Android:</b> in Chrome, tap the menu <span aria-hidden="true">(⋮)</span>, then <b>Install app</b> or <b>Add to Home screen</b>.</p>';
+const fillSave=()=>document.querySelectorAll('[data-save]').forEach(el=>{el.innerHTML=saveHTML();const b=el.querySelector('[data-install]');if(b)b.onclick=async()=>{deferred.prompt();await deferred.userChoice;deferred=null;fillSave();};});
+fillSave();
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;fillSave();});
+if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('/guide/sw.js').catch(()=>{}));
+/* daily check */
+const Q=['Hunger','Thirst','Lightness in your body','Clarity in your mind'],L=['None','Low','Medium','High'],vals=[null,null,null,null];
+const rows=$('rows');
+Q.forEach((t,i)=>{const r=document.createElement('div');r.className='row';r.innerHTML='<span class="lab">'+t+'</span><div class="seg" role="group" aria-label="'+t+'"></div>';const g=r.querySelector('.seg');L.forEach((l,n)=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed','false');b.onclick=()=>{vals[i]=n;g.querySelectorAll('button').forEach((x,m)=>x.setAttribute('aria-pressed',m===n?'true':'false'));upd();};g.appendChild(b);});rows.appendChild(r);});
+function upd(){if(vals.some(v=>v==null))return;const s=vals.reduce((a,b)=>a+b,0);const lvl=s<5?0:s<=8?1:2;
+ $('lv').textContent=['A low fire today','A medium fire today','A strong fire today'][lvl]+' · '+s+'/12';
+ $('adv').textContent=['Keep meals small, warm and simple today: soups, kitchari or a light congee. Sip warm water and rest where you can.','Eat at regular times, with lunch as your main meal. Warm, cooked food will suit you well today.','Your fire can handle a fuller meal today. Make lunch your heartiest meal, and keep dinner earlier and lighter.'][lvl]+' If your build is fuller, lean toward lightening (laṅghana). If it is leaner, lean toward building (bṛṁhaṇa).';
+ $('out').classList.add('on'); fireLvl=[.8,1,1.15][lvl];}
+/* voice note */
+const au=$('au'),pb=$('play'),ico=$('ico'),cv2=$('wave'),c2=cv2.getContext('2d');
+document.documentElement.style.setProperty('--vacc',VOICE[k][1]); $('vt').textContent=VOICE[k][0];
+const src='/audio/agni-'+k+'.mp3';
+fetch(src,{method:'HEAD'}).then(r=>{if(!r.ok)throw 0;au.src=src;}).catch(()=>{pb.disabled=true;$('soon').hidden=false;});
+pb.onclick=()=>{au.paused?au.play():au.pause();};
+au.onplay=()=>{ico.innerHTML='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';pb.setAttribute('aria-label','Pause the voice note');};
+au.onpause=()=>{ico.innerHTML='<path d="M7 4l13 8-13 8z"/>';pb.setAttribute('aria-label','Play the voice note');};
+if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:VOICE[k][0],artist:'Veronica Paige',album:'Your Agni Guide',artwork:[{src:'/assets/veronica-voice.jpg',sizes:'600x600',type:'image/jpeg'}]});}catch(e){}}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function wave(t){const W=cv2.width,H=cv2.height,N=40,bw=W/N,p=au.duration?au.currentTime/au.duration:0;c2.clearRect(0,0,W,H);
+ for(let i=0;i<N;i++){const f=i/N,env=.3+.7*Math.abs(Math.sin(f*7.1+1.3))*Math.abs(Math.sin(f*2.3+.4));const a=(!au.paused&&!reduce)?.35+.65*Math.abs(Math.sin(t/170+i*.9))*Math.abs(Math.sin(t/430+i*.37)):.3+.15*Math.abs(Math.sin(t/900+i*.5));
+ const h=6+env*a*(H-10);c2.fillStyle=f<p?VOICE[k][1]:'rgba(238,228,212,.4)';c2.beginPath();(c2.roundRect?c2.roundRect(i*bw+2,(H-h)/2,bw-4,h,3):c2.rect(i*bw+2,(H-h)/2,bw-4,h));c2.fill();}}
+/* fire */
+let fireLvl=1;
+const TH=THREADS[k].map(x=>x[1]);
+const F={v:{h:.5,fl:1,sp:2.6,sw:.16,c1:'201,154,46',c2:'255,226,140'},t:{h:.68,fl:.55,sp:4.2,sw:.07,c1:'196,72,38',c2:'255,196,110'},m:{h:.3,fl:.25,sp:1.1,sw:.04,c1:'150,78,34',c2:'240,170,90'},s:{h:.5,fl:.22,sp:1.6,sw:.05,c1:'212,150,52',c2:'255,232,160'}}[k];
+const cv=$('fire'),ctx=cv.getContext('2d'),N=14;
+const rings=Array.from({length:N},(_,i)=>({c:i===3?TH[0]:i===7?TH[1]:i===11?TH[2]:null,cx:(Math.random()-.5)*.7,cy:(Math.random()-.5)*.7,rr:.2+Math.random()*.6,e:.4+Math.random()*.5,rot:Math.random()*6.28,f1:2+Math.floor(Math.random()*3),p1:Math.random()*6.28,p2:Math.random()*6.28}));
+const sparks=Array.from({length:16},()=>({x:(Math.random()-.5)*.5,t0:Math.random()*3,s:.5+Math.random()*.8}));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>1-Math.pow(1-clamp(x,0,1),3);
+const t0=performance.now();
+function draw(now){const t=reduce?9:(now-t0)/1000;
+ const W=cv.clientWidth||260,S=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(W*S)){cv.width=cv.height=Math.round(W*S);}
+ ctx.setTransform(S,0,0,S,0,0);ctx.clearRect(0,0,W,W);const Rr=W/2,order=ease((t-.3)/2.4),c=1-order,focus=ease((t-2.2)/1.2);
+ const disc=ctx.createRadialGradient(Rr,Rr,Rr*.1,Rr,Rr,Rr);disc.addColorStop(0,'#F3EBDA');disc.addColorStop(.85,'#EADFC8');disc.addColorStop(1,'#D9C9A8');
+ ctx.fillStyle=disc;ctx.beginPath();ctx.arc(Rr,Rr,Rr-1,0,6.2832);ctx.fill();ctx.save();ctx.beginPath();ctx.arc(Rr,Rr,Rr-1,0,6.2832);ctx.clip();
+ const r0=Rr*.34,r1=Rr*.9;
+ rings.forEach((g,i)=>{const f=i/(N-1),base=r0+(r1-r0)*f,rad=base*order+Rr*g.rr*c,ox=Rr*g.cx*c,oy=Rr*g.cy*c,th=g.rot*c,cs=Math.cos(th),sn=Math.sin(th);ctx.beginPath();
+  for(let q=0;q<=180;q++){const a=q/180*6.2832;const d=c*Rr*(.07*Math.sin(a*g.f1+g.p1+t*.6)+.035*Math.sin(a*3+g.p2-t*.5))+order*1.2*Math.sin(a*9+t*1.2+f*4);const rr=Math.max(3,rad+d),px=rr*Math.cos(a),py=rr*Math.sin(a)*(1-c*(1-g.e));const x=Rr+ox+px*cs-py*sn,y=Rr+oy+px*sn+py*cs;q?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+  if(g.c){ctx.strokeStyle='rgba('+g.c+','+(.5+.5*focus)+')';ctx.lineWidth=1.2+2*focus;if(focus>0){ctx.shadowColor='rgba('+g.c+',.5)';ctx.shadowBlur=6*focus;}}else{ctx.strokeStyle='rgba(86,70,60,'+(.42-.3*focus)+')';ctx.lineWidth=.9;}
+  ctx.stroke();ctx.shadowBlur=0;});
+ const grow=ease((t-1.3)/1.6);
+ if(grow>0){const cx=Rr,by=Rr+Rr*.24,H=Rr*F.h*1.3*fireLvl*grow,w=H*.4;
+  const glow=ctx.createRadialGradient(cx,by-H*.3,2,cx,by-H*.3,H*1.1);glow.addColorStop(0,'rgba('+F.c2+','+(.55*grow)+')');glow.addColorStop(1,'rgba('+F.c2+',0)');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(cx,by-H*.3,H*1.1,0,6.2832);ctx.fill();
+  const n=(a,b)=>Math.sin(t*F.sp*a+b)*.6+Math.sin(t*F.sp*a*1.7+b*2)*.4;
+  const layer=(sc,col,al)=>{const h=H*sc*(1+F.fl*.18*n(1.3,0)),ww=w*sc,sway=F.sw*H*n(.9,1.7)*sc,tip=F.sw*H*1.6*n(1.1,3.1)*sc;const g=ctx.createLinearGradient(cx,by,cx,by-h);g.addColorStop(0,'rgba('+col+','+al+')');g.addColorStop(1,'rgba('+col+',0.05)');ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(cx-ww,by-h*.18);ctx.bezierCurveTo(cx-ww*1.05,by-h*.55,cx-ww*.3+sway,by-h*.75,cx+tip,by-h);ctx.bezierCurveTo(cx+ww*.3+sway,by-h*.75,cx+ww*1.05,by-h*.55,cx+ww,by-h*.18);ctx.bezierCurveTo(cx+ww,by+h*.06,cx-ww,by+h*.06,cx-ww,by-h*.18);ctx.fill();};
+  layer(1,F.c1,.85*grow);layer(.66,'240,140,50',.8*grow);layer(.38,F.c2,.95*grow);
+  if(!reduce)sparks.forEach(p=>{const life=((t-p.t0)*p.s*(F.sp/2.4))%1.4;if(t<p.t0||life>1)return;const x=cx+p.x*w*2+Math.sin(t*3+p.t0*9)*3,y=by-H*.5-life*H*1.1;ctx.fillStyle='rgba('+F.c2+','+(1-life)*.8*grow+')';ctx.beginPath();ctx.arc(x,y,1.3,0,6.2832);ctx.fill();});}
+ ctx.restore();ctx.strokeStyle='rgba(86,34,42,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(Rr,Rr,Rr-1,0,6.2832);ctx.stroke();
+ wave(now);
+ if(!reduce||!au.paused)requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+au.addEventListener('play',()=>{if(reduce)requestAnimationFrame(draw);});
+</script>
+</body>
+</html>
