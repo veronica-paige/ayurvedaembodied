@@ -49,7 +49,7 @@ button.play[disabled]{opacity:.5;cursor:default}
 </main>
 <script>
 (function(){
-var FIRES={v:{t:'Steadying your flickering fire',acc:'#E8C88A'},t:{t:'Cooling your blazing fire',acc:'#F0A078'},m:{t:'Kindling your slow fire',acc:'#C4D496'},s:{t:'Tending your steady fire',acc:'#CDBEEB'}};
+var FIRES={v:{t:'Steadying your flickering fire',acc:'#E8C88A'},t:{t:'Regulating your blazing fire',acc:'#F0A078'},m:{t:'Kindling your slow fire',acc:'#C4D496'},s:{t:'Tending your steady fire',acc:'#CDBEEB'}};
 var q=new URLSearchParams(location.search),k=(q.get('fire')||'v').charAt(0),F=FIRES[k]||FIRES.v;
 document.documentElement.style.setProperty('--acc',F.acc);
 document.getElementById('ttl').textContent=F.t;
